@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Novellverkstan – novell, berättarperspektiv och bildspråk</title>
+  <meta name="description" content="Träna skönlitteratur: novellens uppbyggnad, berättarperspektiv, visa inte berätta, miljö- och personskildring och bildspråk som liknelse, metafor och besjälning.">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-04">
+  <meta name="theme-color" content="#4a2f5e">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <!-- Top left is Kotten's (Skolappar's home button): the bar starts to the right of it (style.css, .bar) -->
+    <header class="bar">
+      <button class="back" id="back" type="button" hidden aria-label="Tillbaka till stationerna">‹ Stationer</button>
+      <span class="score" id="score" aria-live="polite">⭐ 0</span>
+      <button class="icon" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: the stations -->
+    <section class="screen" id="home">
+      <h1>Novellverkstan</h1>
+      <p class="lead">Hur bygger man en novell som man inte kan sluta läsa? Vem berättar – och hur får man läsaren att känna något utan att säga det rakt ut? Plocka isär korta texter och dikter och se hur de fungerar.</p>
+      <div class="stations">
+        <button class="station" data-go="kurva" type="button"><span class="glyph" aria-hidden="true">⌒</span><b>Novellkurvan</b><small>lägg novellens delar i ordning</small><i id="star-kurva"></i><span class="klar" id="klar-kurva" hidden>✔ Klar</span></button>
+        <button class="station" data-go="pers" type="button"><span class="glyph" aria-hidden="true">◉</span><b>Vem berättar?</b><small>jag, hon/han eller allvetande</small><i id="star-pers"></i><span class="klar" id="klar-pers" hidden>✔ Klar</span></button>
+        <button class="station" data-go="visa" type="button"><span class="glyph" aria-hidden="true">❦</span><b>Visa, inte berätta</b><small>vilken känsla gestaltas?</small><i id="star-visa"></i><span class="klar" id="klar-visa" hidden>✔ Klar</span></button>
+        <button class="station" data-go="skildr" type="button"><span class="glyph" aria-hidden="true">✎</span><b>Miljö eller person?</b><small>markera skildringen i texten</small><i id="star-skildr"></i><span class="klar" id="klar-skildr" hidden>✔ Klar</span></button>
+        <button class="station" data-go="bild" type="button"><span class="glyph" aria-hidden="true">≈</span><b>Bildspråk i dikten</b><small>liknelse, metafor, besjälning</small><i id="star-bild"></i><span class="klar" id="klar-bild" hidden>✔ Klar</span></button>
+        <button class="station" data-go="quiz" type="button"><span class="glyph" aria-hidden="true">✓</span><b>Slutquiz</b><small>åtta blandade frågor</small><i id="star-quiz"></i><span class="klar" id="klar-quiz" hidden>✔ Klar</span></button>
+      </div>
+      <p class="mastery" id="mastery" role="status"></p>
+      <div class="row">
+        <button class="secondary" data-go="guide" type="button">Så funkar en novell</button>
+        <button class="ghost" data-go="teacher" type="button">För läraren</button>
+      </div>
+      <p class="fine">Gratis, utan konto och utan reklam. Ingenting om dig lämnar enheten. Alla texter är skrivna för appen.</p>
+    </section>
+
+    <!-- The worked example -->
+    <section class="screen" id="guide" hidden>
+      <h2>Så funkar en novell</h2>
+      <div class="card">
+        <h3>Ett exempel: "<span id="guide-title"></span>"</h3>
+        <div class="curvebox small-curve" id="guide-curve"></div>
+        <ol class="example" id="guide-example"></ol>
+      </div>
+      <div class="cards">
+        <div class="card"><h3>Tre sorters berättare</h3><ul class="plain" id="guide-pers"></ul></div>
+        <div class="card"><h3>Visa, inte berätta</h3>
+          <p><b>Berättat:</b> Ludvig var nervös.</p>
+          <p><b>Visat:</b> Ludvig torkade händerna mot byxorna för tredje gången och läste första meningen på lappen igen, fast han kunde den utantill.</p>
+          <p class="small">Läsaren drar själv slutsatsen – och känner mer. Det kallas gestaltning.</p></div>
+        <div class="card"><h3>Skildringar</h3><ul class="plain">
+          <li><b>Miljöskildring</b> – platsen, vädret, ljuden och lukterna. Ger stämning.</li>
+          <li><b>Yttre personskildring</b> – hur någon ser ut och rör sig.</li>
+          <li><b>Inre personskildring</b> – vad någon tänker och känner.</li>
+          <li><b>Dialog</b> – vad personerna säger, och hur. Det visar också vilka de är.</li></ul></div>
+        <div class="card"><h3>Bildspråk</h3><ul class="plain" id="guide-bild"></ul></div>
+      </div>
+    </section>
+
+    <!-- For the teacher -->
+    <section class="screen" id="teacher" hidden>
+      <h2>För läraren</h2>
+      <div class="card">
+        <h3>Det här tränar appen (Lgr22, svenska 7–9)</h3>
+        <ul class="plain">
+          <li><b>SV.7-9.3.2</b> Språkliga drag, uppbyggnad och berättarperspektiv i berättande och poetiska texter. Bildspråk, gestaltningar, parallellhandling, tillbakablickar, miljö- och personbeskrivningar samt dialoger.</li>
+          <li><b>SV.7-9.3.1</b> Skönlitteratur för ungdomar och vuxna från olika tider, från Sverige, Norden och övriga världen. Epik, lyrik och dramatik. Texter som belyser människors villkor och identitets- och livsfrågor.</li>
+          <li><b>SV.7-9.1.1</b> Gemensam och enskild läsning. Strategier för att förstå, tolka och analysera texter från olika medier. Att urskilja texters budskap, tema och motiv samt deras syfte, avsändare och sammanhang. Att urskilja innehåll som kan vara direkt uttalat eller indirekt uttryckt i texten.</li>
+          <li><b>SV.7-9.1.4</b> Gemensamt och enskilt skrivande. Strategier för att skriva olika typer av texter med anpassning till deras uppbyggnad och språkliga drag. Skapande av texter där ord, bild och ljud samspelar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Så kan du använda den i en lektion</h3>
+        <ol class="plain">
+          <li>Visa "Så funkar en novell" på tavlan och gör en runda "Novellkurvan" tillsammans: var går vändpunkten – och varför där?</li>
+          <li>Eleverna gör "Vem berättar?", "Visa, inte berätta" och "Miljö eller person?" i par och hittar sedan samma grepp i en novell ni läser.</li>
+          <li>Avsluta med "Bildspråk i dikten" och låt var och en skriva en egen novellstart på fyra meningar med en gestaltad känsla och en liknelse eller metafor.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Om appen</h3>
+        <p>Första gången en station öppnas får eleven prova en levande modell (ett reglage eller en växel) och se regeln innan omgången börjar. Varje station är sedan en kort omgång på 4–8 uppgifter som dras slumpvis ur en större bank. Ett fel ger en förklaring av just det misstaget, och uppgiften kommer tillbaka senare i omgången. En station är klar vid tre fjärdedelar rätt på första försöket, och varje resultat slutar med en fråga att prata om i klassen. Alla noveller, utdrag och dikter är korta originaltexter skrivna för appen. Inget sparas utanför enheten.</p>
+      </div>
+    </section>
+
+    <!-- Station 1: the story curve -->
+    <section class="screen" id="kurva" hidden>
+      <h2>Novellkurvan <span class="count" id="kurva-count"></span></h2>
+      <p class="task">Tryck på delarna i rätt ordning – eller dra dem till en ruta.</p>
+      <div class="play" id="kurva-play">
+        <div class="curvebox" id="kurva-curve"></div>
+        <p class="topic">Novell: <b id="kurva-title"></b></p>
+        <ol class="slots" id="kurva-slots"></ol>
+        <div class="tray" id="kurva-tray" aria-label="Delar att placera"></div>
+        <button class="primary keep" id="kurva-next" type="button" hidden>Nästa novell</button>
+        <p class="feedback" id="kurva-fb" aria-live="assertive"></p>
+      </div>
+      <div class="result" id="kurva-result"></div>
+    </section>
+
+    <!-- Sorting stations: app.js builds their insides -->
+    <section class="screen sorter" id="pers" hidden>
+      <h2>Vem berättar? <span class="count" id="pers-count"></span></h2>
+      <p class="task">Vem berättar i utdraget? Dra det till rätt låda – eller tryck på lådan.</p>
+    </section>
+
+    <section class="screen sorter" id="visa" hidden>
+      <h2>Visa, inte berätta <span class="count" id="visa-count"></span></h2>
+      <p class="task">Texten säger aldrig känslan rakt ut. Vilken känsla visar den? Dra texten till känslan.</p>
+    </section>
+
+    <!-- Station 4: mark the description in a paragraph -->
+    <section class="screen" id="skildr" hidden>
+      <h2>Miljö eller person? <span class="count" id="skildr-count"></span></h2>
+      <div class="play" id="skildr-play">
+        <p class="task" id="skildr-task"></p>
+        <div class="card para" id="skildr-text"></div>
+        <div class="row"><button class="primary" id="skildr-check" type="button" disabled>Kolla</button><button class="primary keep" id="skildr-next" type="button" hidden>Nästa text</button></div>
+        <p class="feedback" id="skildr-fb" aria-live="assertive"></p>
+      </div>
+      <div class="result" id="skildr-result"></div>
+    </section>
+
+    <section class="screen sorter" id="bild" hidden>
+      <h2>Bildspråk i dikten <span class="count" id="bild-count"></span></h2>
+      <p class="task">Vilket bildspråk har den markerade raden? Dra dikten till rätt låda – eller tryck på lådan.</p>
+    </section>
+
+    <!-- The quiz: core.js fills it from BANK in content.js -->
+    <section class="screen" id="quiz" hidden>
+      <h2>Slutquiz <span class="count" id="q-count"></span></h2>
+      <p class="question" id="q-text"></p>
+      <div class="choices" id="q-choices"></div>
+      <p class="feedback" id="q-fb" aria-live="assertive"></p>
+      <button class="primary" id="q-next" type="button" hidden>Nästa fråga</button>
+    </section>
+  </main>
+  <script src="core.js"></script>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
